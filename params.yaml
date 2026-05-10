@@ -22,6 +22,9 @@ paths:
   xlsr_pca50_npz: ${paths.processed_dir}/features_xlsr_pca50.npz
   xlsr_pca5_npz: ${paths.processed_dir}/features_xlsr_pca5.npz
   xlsr_umap2_npz: ${paths.processed_dir}/features_xlsr_umap2.npz
+  whisper_pca_npz: ${paths.processed_dir}/features_whisper_pca.npz
+  xlsr_pca_npz: ${paths.processed_dir}/features_xlsr_pca.npz
+  embeddings_dir: ${paths.processed_dir}/embeddings
   figures_dir: ${paths.results_dir}/figures
   tables_dir: ${paths.results_dir}/tables
 
@@ -187,3 +190,12 @@ analyse:
   speaker_clustering_ground_truth:
     - l1_status
     - gender
+
+embed:
+  pca_components:
+    visualisation: 2
+    mixed_effects: 5
+    clustering: 50
+  random_state: 42
+  umap_n_neighbors: 15
+  umap_min_dist: 0.1

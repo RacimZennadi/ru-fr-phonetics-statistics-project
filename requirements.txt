@@ -1,4 +1,5 @@
 dvc
+joblib
 numpy
 pandas
 praat-parselmouth

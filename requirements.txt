@@ -1,0 +1,12 @@
+dvc
+numpy
+pandas
+praat-parselmouth
+PyYAML
+scikit-learn
+soundfile
+torch
+torchaudio
+tqdm
+transformers
+umap-learn

@@ -1,0 +1,86 @@
+stages:
+  parse_corpus:
+    cmd: python src/parse_corpus.py
+    deps:
+      - src/parse_corpus.py
+      - ru-fr_interference/ru-fr_interference/2/metadata_RUFR.csv
+      - ru-fr_interference/ru-fr_interference/2/wav_et_textgrids/FRcorp_textgrids_only
+    params:
+      - paths
+      - parse_corpus
+    outs:
+      - data/processed/phoneme_tokens.csv
+
+  extract_acoustics:
+    cmd: python src/extract_acoustics.py
+    deps:
+      - src/extract_acoustics.py
+      - data/processed/phoneme_tokens.csv
+    params:
+      - paths
+      - extract_acoustics
+    outs:
+      - data/processed/features_acoustic.csv
+
+  extract_neural_whisper:
+    cmd: python src/extract_neural_whisper.py
+    deps:
+      - src/extract_neural_whisper.py
+      - data/processed/phoneme_tokens.csv
+    params:
+      - paths
+      - extract_neural_whisper
+    outs:
+      - data/processed/features_whisper.npz
+
+  extract_neural_xlsr:
+    cmd: python src/extract_neural_xlsr.py
+    deps:
+      - src/extract_neural_xlsr.py
+      - data/processed/phoneme_tokens.csv
+    params:
+      - paths
+      - extract_neural_xlsr
+    outs:
+      - data/processed/features_xlsr.npz
+
+  normalise:
+    cmd: python src/normalise.py
+    deps:
+      - src/normalise.py
+      - data/processed/features_acoustic.csv
+      - data/processed/features_whisper.npz
+      - data/processed/features_xlsr.npz
+    params:
+      - paths
+      - normalise
+    outs:
+      - data/processed/features_acoustic_norm.csv
+      - data/processed/features_whisper_pca2.npz
+      - data/processed/features_whisper_pca50.npz
+      - data/processed/features_whisper_pca5.npz
+      - data/processed/features_whisper_umap2.npz
+      - data/processed/features_xlsr_pca2.npz
+      - data/processed/features_xlsr_pca50.npz
+      - data/processed/features_xlsr_pca5.npz
+      - data/processed/features_xlsr_umap2.npz
+
+  analyse:
+    cmd: python src/analyse.py
+    deps:
+      - src/analyse.py
+      - data/processed/features_acoustic_norm.csv
+      - data/processed/features_whisper_pca2.npz
+      - data/processed/features_whisper_pca50.npz
+      - data/processed/features_whisper_pca5.npz
+      - data/processed/features_whisper_umap2.npz
+      - data/processed/features_xlsr_pca2.npz
+      - data/processed/features_xlsr_pca50.npz
+      - data/processed/features_xlsr_pca5.npz
+      - data/processed/features_xlsr_umap2.npz
+    params:
+      - paths
+      - analyse
+    outs:
+      - results/figures
+      - results/tables

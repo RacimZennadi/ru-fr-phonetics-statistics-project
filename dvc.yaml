@@ -44,6 +44,19 @@ stages:
     outs:
       - data/processed/features_xlsr.npz
 
+  embed:
+    cmd: python src/embed.py
+    deps:
+      - src/embed.py
+      - data/processed/features_whisper.npz
+      - data/processed/features_xlsr.npz
+      - data/processed/phoneme_tokens.csv
+      - params.yaml
+    params:
+      - params.yaml
+    outs:
+      - data/processed/embeddings
+
   normalise:
     cmd: python src/normalise.py
     deps:
@@ -65,22 +78,119 @@ stages:
       - data/processed/features_xlsr_pca5.npz
       - data/processed/features_xlsr_umap2.npz
 
-  analyse:
-    cmd: python src/analyse.py
+  analyse_descriptive:
+    cmd: python src/analyse/descriptive.py
     deps:
-      - src/analyse.py
+      - src/analyse/descriptive.py
       - data/processed/features_acoustic_norm.csv
-      - data/processed/features_whisper_pca2.npz
-      - data/processed/features_whisper_pca50.npz
-      - data/processed/features_whisper_pca5.npz
-      - data/processed/features_whisper_umap2.npz
-      - data/processed/features_xlsr_pca2.npz
-      - data/processed/features_xlsr_pca50.npz
-      - data/processed/features_xlsr_pca5.npz
-      - data/processed/features_xlsr_umap2.npz
+      - data/processed/phoneme_tokens.csv
+      - data/processed/embeddings
     params:
       - paths
-      - analyse
+      - descriptive
+      - bootstrap.random_state
     outs:
-      - results/figures
-      - results/tables
+      - results/tables/acoustic_descriptive.csv
+      - results/tables/variance_decomposition.csv
+      - results/tables/between_class_variance.csv
+      - results/tables/cosine_similarity.csv
+      - results/tables/mantel_test.csv
+      - results/figures/vowel_chart.png
+      - results/figures/boxplot_F1_F2.png
+      - results/figures/violin_intra_speaker.png
+      - results/figures/pca_whisper_layer17_phoneme.png
+      - results/figures/pca_whisper_layer17_l1_status.png
+      - results/figures/pca_whisper_layer17_gender.png
+      - results/figures/umap_whisper_layer17_phoneme.png
+      - results/figures/umap_whisper_layer17_l1_status.png
+      - results/figures/umap_whisper_layer17_gender.png
+      - results/figures/pca_xlsr_layer12_phoneme.png
+      - results/figures/pca_xlsr_layer12_l1_status.png
+      - results/figures/pca_xlsr_layer12_gender.png
+      - results/figures/umap_xlsr_layer12_phoneme.png
+      - results/figures/umap_xlsr_layer12_l1_status.png
+      - results/figures/umap_xlsr_layer12_gender.png
+
+  analyse_tests:
+    cmd: python src/analyse/tests.py
+    deps:
+      - src/analyse/tests.py
+      - data/processed/features_acoustic_norm.csv
+      - data/processed/phoneme_tokens.csv
+      - data/processed/features_whisper.npz
+      - data/processed/features_xlsr.npz
+      - data/processed/embeddings
+    params:
+      - paths
+      - tests
+      - analyse.bh_alpha
+      - bootstrap
+    outs:
+      - results/tables/acoustic_group_tests.csv
+      - results/tables/gender_test.csv
+      - results/tables/neural_group_tests.csv
+      - results/tables/acoustic_distance_euclidean.csv
+      - results/tables/acoustic_distance_mahalanobis.csv
+      - results/tables/whisper_distance.csv
+      - results/tables/xlsr_distance.csv
+      - results/tables/centroid_mantel.csv
+      - results/tables/distance_bootstrap_ci.csv
+      - results/tables/classifier_f1.csv
+      - results/tables/mcnemar_test.csv
+      - results/figures/qq_plots.png
+      - results/figures/confusion_acoustic.png
+      - results/figures/confusion_whisper.png
+      - results/figures/confusion_xlsr.png
+
+  analyse_lme:
+    cmd: python src/analyse/lme.py
+    deps:
+      - src/analyse/lme.py
+      - data/processed/features_acoustic_norm.csv
+      - data/processed/phoneme_tokens.csv
+      - data/processed/embeddings
+    params:
+      - paths
+      - tests
+      - bootstrap
+    outs:
+      - results/tables/lme_acoustic_model_comparison.csv
+      - results/tables/lme_acoustic_fixed_effects.csv
+      - results/tables/lme_acoustic_icc.csv
+      - results/tables/lme_neural_model_comparison.csv
+      - results/tables/lme_neural_fixed_effects.csv
+      - results/tables/lme_neural_icc.csv
+      - results/tables/lme_r2.csv
+      - results/tables/lme_acoustic_per_vowel.csv
+      - results/tables/neural_l1l2_bootstrap_ci.csv
+      - results/tables/rope_classification.csv
+      - results/figures/forest_acoustic.png
+      - results/figures/forest_neural.png
+
+  analyse_clustering:
+    cmd: python src/analyse/clustering.py
+    deps:
+      - src/analyse/clustering.py
+      - data/processed/features_acoustic_norm.csv
+      - data/processed/features_acoustic.csv
+      - data/processed/phoneme_tokens.csv
+      - data/processed/embeddings
+    params:
+      - paths
+      - tests.representative_layers
+      - bootstrap.random_state
+    outs:
+      - results/tables/vowel_clustering_ari.csv
+      - results/tables/consonant_vowel_clustering_ari.csv
+      - results/tables/speaker_clustering_ari.csv
+      - results/tables/silhouette_by_k.csv
+      - results/figures/dendrogram_acoustic.png
+      - results/figures/dendrogram_whisper.png
+      - results/figures/dendrogram_xlsr.png
+      - results/figures/dendrogram_cv_acoustic.png
+      - results/figures/dendrogram_cv_whisper.png
+      - results/figures/dendrogram_cv_xlsr.png
+      - results/figures/dendrogram_speakers_acoustic.png
+      - results/figures/dendrogram_speakers_whisper.png
+      - results/figures/dendrogram_speakers_xlsr.png
+      - results/figures/silhouette_by_k.png

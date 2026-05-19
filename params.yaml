@@ -199,3 +199,57 @@ embed:
   random_state: 42
   umap_n_neighbors: 15
   umap_min_dist: 0.1
+
+descriptive:
+  canonical_vowels:
+    - i
+    - e
+    - ɛ
+    - a
+    - y
+    - ø
+    - œ
+    - u
+    - o
+  representative_layers:
+    whisper: 17
+    xlsr: 12
+  reduction_methods:
+    - pca2
+    - umap2
+  rsm_phonemes:
+    - i
+    - e
+    - ɛ
+    - a
+    - y
+    - ø
+    - œ
+    - u
+    - o
+  rsm_subsample_per_phoneme: 500
+  random_state: 42
+
+bootstrap:
+  n_resamples: 2000
+  permutation_n: 5000
+  mantel_permutations: 999
+  random_state: 42
+
+tests:
+  vowels:
+    - i
+    - e
+    - É›
+    - a
+    - y
+    - Ã¸
+    - u
+    - o
+  representative_layers:
+    whisper: 17
+    xlsr: 12
+  selected_pairs:
+    - [e, É›]
+    - [y, u]
+    - [i, y]

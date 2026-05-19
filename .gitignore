@@ -35,6 +35,15 @@ results/figures/*
 results/tables/*
 !results/tables/.gitkeep
 
+# Local writing artifacts
+final_report.md
+report/report.txt
+report/report - Copy.txt
+report/report_fact_check.md
+report/report_revision_blueprint.md
+notebooks/
+src/archive/
+
 # Logs
 *.log
 

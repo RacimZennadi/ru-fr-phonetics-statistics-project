@@ -1,11 +1,14 @@
 dvc
 joblib
+matplotlib
 numpy
 pandas
 praat-parselmouth
 PyYAML
+scipy
 scikit-learn
 soundfile
+statsmodels
 torch
 torchaudio
 tqdm
